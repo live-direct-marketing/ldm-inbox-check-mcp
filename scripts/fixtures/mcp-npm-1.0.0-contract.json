@@ -1,0 +1,440 @@
+{
+  "artifact": "https://registry.npmjs.org/ldm-inbox-check-mcp/-/ldm-inbox-check-mcp-1.0.0.tgz",
+  "integrity": "sha512-IVtr1Tw8KglfMq63tp6w1X388WDuN0zosyChUsrwlg2XE5Cr0ESTVRkoO4NBFFCwNhziXiyLMXIKtPhlvOsqUg==",
+  "tools": {
+    "inbox_check_create": {
+      "method": "post",
+      "path": "/api/v1/tests/auto",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "inbox_check_delete": {
+      "method": "delete",
+      "path": "/api/v1/tests/{token}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      }
+    },
+    "inbox_check_list": {
+      "method": "get",
+      "path": "/api/v1/tests",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "limit",
+          "cursor",
+          "status"
+        ]
+      }
+    },
+    "inbox_check_me": {
+      "method": "get",
+      "path": "/api/v1/me",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "inbox_check_status": {
+      "method": "get",
+      "path": "/api/v1/tests/{token}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "description": "Response format. Default `json`. Use `pdf` for a downloadable report.",
+            "enum": [
+              "json",
+              "pdf"
+            ]
+          }
+        },
+        "required": [
+          "token"
+        ]
+      }
+    },
+    "me_get": {
+      "method": "get",
+      "path": "/api/v1/me",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "monitor_add_domain": {
+      "method": "post",
+      "path": "/api/v1/monitoring/domains",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "monitor_delete_domain": {
+      "method": "delete",
+      "path": "/api/v1/monitoring/domains/{id}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_domain_checks": {
+      "method": "get",
+      "path": "/api/v1/monitoring/domains/{id}/checks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_domain_create": {
+      "method": "post",
+      "path": "/api/v1/monitoring/domains",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "monitor_domain_delete": {
+      "method": "delete",
+      "path": "/api/v1/monitoring/domains/{id}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_domain_latest": {
+      "method": "get",
+      "path": "/api/v1/monitoring/domains/{id}/latest",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_domain_list": {
+      "method": "get",
+      "path": "/api/v1/monitoring/domains",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "monitor_domain_pause": {
+      "method": "post",
+      "path": "/api/v1/monitoring/domains/{id}/pause",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_domain_resume": {
+      "method": "post",
+      "path": "/api/v1/monitoring/domains/{id}/resume",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_domain_run": {
+      "method": "post",
+      "path": "/api/v1/monitoring/domains/{id}/run",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_get_latest_check": {
+      "method": "get",
+      "path": "/api/v1/monitoring/domains/{id}/latest",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_get_settings": {
+      "method": "get",
+      "path": "/api/v1/monitoring/settings",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "monitor_list_checks": {
+      "method": "get",
+      "path": "/api/v1/monitoring/domains/{id}/checks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_list_domains": {
+      "method": "get",
+      "path": "/api/v1/monitoring/domains",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "monitor_pause_domain": {
+      "method": "post",
+      "path": "/api/v1/monitoring/domains/{id}/pause",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_resume_domain": {
+      "method": "post",
+      "path": "/api/v1/monitoring/domains/{id}/resume",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_run_check": {
+      "method": "post",
+      "path": "/api/v1/monitoring/domains/{id}/run",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "monitor_settings_get": {
+      "method": "get",
+      "path": "/api/v1/monitoring/settings",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "monitor_settings_update": {
+      "method": "patch",
+      "path": "/api/v1/monitoring/settings",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "monitor_update_settings": {
+      "method": "patch",
+      "path": "/api/v1/monitoring/settings",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "tests_auto_create": {
+      "method": "post",
+      "path": "/api/v1/tests/auto",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "tests_create": {
+      "method": "post",
+      "path": "/api/v1/tests",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "tests_delete": {
+      "method": "delete",
+      "path": "/api/v1/tests/{token}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      }
+    },
+    "tests_get": {
+      "method": "get",
+      "path": "/api/v1/tests/{token}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "description": "Response format. Default `json`. Use `pdf` for a downloadable report.",
+            "enum": [
+              "json",
+              "pdf"
+            ]
+          }
+        },
+        "required": [
+          "token"
+        ]
+      }
+    },
+    "tests_list": {
+      "method": "get",
+      "path": "/api/v1/tests",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "limit",
+          "cursor",
+          "status"
+        ]
+      }
+    },
+    "tests_repoll": {
+      "method": "post",
+      "path": "/api/v1/tests/{token}/repoll",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      }
+    }
+  }
+}
