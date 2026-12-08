@@ -1,0 +1,23 @@
+name: Check published release metadata
+
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Publish to MCP Registry']
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  compare-public-versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare npm latest, the versioned source and the official Registry
+        run: python3 scripts/check-published-pointers.py
