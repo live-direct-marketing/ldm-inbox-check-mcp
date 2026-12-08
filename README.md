@@ -1,6 +1,6 @@
 # Free inbox placement MCP for AI agents
 
-Send a real message from your usual sender and see whether each tested mailbox provider places it in the inbox, spam, or another folder. Inbox Check's hosted MCP is free and needs no account or API key.
+Send a test email from your usual mail service and open the web report to see which providers placed it in the inbox or spam. Follow detected copies for up to 24 hours. Eligible browser tests can include a screenshot of the message in real webmail. Start free with hosted MCP, without an account or API key.
 
 [Connect your agent to Inbox Check](https://check.live-direct-marketing.online/docs/mcp?utm_source=github&utm_medium=referral&utm_campaign=inbox_placement&utm_content=mcp_readme#guest-integration)
 
@@ -24,10 +24,10 @@ Creating a test does not send email.
 
 ## What you can see
 
-- **Web report by provider.** See the measured folder and available SPF, DKIM and DMARC results for each received copy.
+- **Web report by provider.** See the measured folder and available SPF, DKIM and DMARC results for each received copy. The private report link is available for seven days from test creation.
 - **Real webmail screenshots.** In the browser test, request a screenshot of the real mailbox interface on supported providers when capture is available. Managed screenshot requests also depend on your key's access. Guest MCP has no screenshot tool. [Screenshot methodology](https://check.live-direct-marketing.online/docs/methodology?lang=en#webmail-methodology)
 - **The same copy for up to 24 hours.** Hourly checks are scheduled from first confirmed detection of each eligible external copy, without resending the email. The report shows folder changes and leaves gaps when a check cannot confirm placement. [Placement history](https://check.live-direct-marketing.online/docs/methodology?lang=en#placement-history)
-- **Rotating test addresses.** New ordinary tests pick the least-used eligible test mailbox at each available provider. If only one is available, it can repeat. A permanent test-address link intentionally reuses the same set.
+- **Rotating test addresses.** For a new test, Inbox Check selects one eligible address per available provider, favoring mailboxes assigned least often in the previous 24 hours. A single eligible mailbox can repeat. A permanent test-address link keeps its set while those mailboxes remain active.
 
 ## Check a sending domain
 
