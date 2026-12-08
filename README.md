@@ -11,7 +11,7 @@ Once connected, call `guest_providers_list({})` first to see which providers are
 ```json
 {
   "mcpServers": {
-    "inbox-check": { "url": "https://check.live-direct-marketing.online/mcp" }
+    "inbox-check": { "type": "http", "url": "https://check.live-direct-marketing.online/mcp" }
   }
 }
 ```
