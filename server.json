@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.live-direct-marketing/inbox-check",
-  "description": "Email inbox placement tests across 9 providers: Gmail, Outlook, Yahoo, iCloud, AOL, GMX, T-Online, Mail.ru, Yandex (SPF/DKIM/DMARC).",
-  "title": "Inbox Check — Email Deliverability Test",
+  "description": "Inbox placement MCP checks inbox or spam by provider. Free guest HTTP or local stdio with a key.",
+  "title": "Inbox Check — Inbox Placement MCP & Email Deliverability",
   "websiteUrl": "https://check.live-direct-marketing.online/docs/mcp",
   "repository": {
     "url": "https://github.com/live-direct-marketing/ldm-inbox-check-mcp",
@@ -21,7 +21,7 @@
       "environmentVariables": [
         {
           "name": "INBOX_CHECK_API_KEY",
-          "description": "Bearer API key for Inbox Check service (starts with icp_live_)",
+          "description": "Inbox Check account API key for the local stdio client",
           "isRequired": true,
           "isSecret": true
         },
@@ -32,6 +32,12 @@
           "default": "https://check.live-direct-marketing.online"
         }
       ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://check.live-direct-marketing.online/mcp"
     }
   ]
 }
