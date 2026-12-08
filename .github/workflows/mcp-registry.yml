@@ -1,13 +1,17 @@
 name: Publish to MCP Registry
 
 on:
+  workflow_dispatch:
   release:
     types: [published]
-  workflow_dispatch:
 
 permissions:
   id-token: write
   contents: read
+
+concurrency:
+  group: inbox-check-mcp-registry
+  cancel-in-progress: false
 
 jobs:
   publish-mcp-registry:
@@ -15,19 +19,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install mcp-publisher
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Reproduce and test the tagged source before obtaining write access
         run: |
-          VERSION="v1.6.0"
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/${VERSION}/mcp-publisher_linux_amd64.tar.gz" \
-            -o mcp-publisher.tgz
-          tar -xzf mcp-publisher.tgz
+          npm ci --ignore-scripts
+          npm run build
+          mkdir -p /tmp/mcp-verify
+          npm pack --ignore-scripts --pack-destination /tmp/mcp-verify
+          python3 scripts/mcp-release.py normalize --archive /tmp/mcp-verify/*.tgz
+          node scripts/check-mcp-package.mjs /tmp/mcp-verify/*.tgz
+          python3 scripts/mcp-release.py source-match --archive /tmp/mcp-verify/*.tgz --server server.json --source .
+
+      - name: Require exact, published npm archive and matching GitHub tag
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          python3 scripts/mcp-release.py pre-registry --version "$version" --server server.json
+          echo "version=$version" >> "$GITHUB_ENV"
+
+      - name: Install verified MCP Publisher
+        run: |
+          VERSION="v1.8.23"
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/${VERSION}/mcp-publisher_linux_amd64.tar.gz" -o mcp-publisher.tgz
+          echo 'd338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  mcp-publisher.tgz' | sha256sum -c -
+          tar -xzf mcp-publisher.tgz mcp-publisher
           chmod +x mcp-publisher
 
-      - name: Validate server.json
-        run: ./mcp-publisher validate
-
-      - name: Login via GitHub OIDC
-        run: ./mcp-publisher login github-oidc
-
-      - name: Publish to registry
-        run: ./mcp-publisher publish
+      - name: Validate, publish with GitHub OIDC, and verify public read-back
+        run: |
+          ./mcp-publisher validate
+          if ! python3 scripts/mcp-release.py published --version "$version" --server server.json; then
+            ./mcp-publisher login github-oidc
+            ./mcp-publisher publish
+            python3 scripts/mcp-release.py published --version "$version" --server server.json --attempts 6
+          fi

@@ -8,26 +8,26 @@
     "url": "https://github.com/live-direct-marketing/ldm-inbox-check-mcp",
     "source": "github"
   },
-  "version": "1.1.2",
+  "version": "1.1.3",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "ldm-inbox-check-mcp",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "INBOX_CHECK_API_KEY",
-          "description": "Free Inbox Check API key for local stdio. Sign in by email to create your free account and key.",
+          "description": "Free local stdio API key from Inbox Check Account.",
           "isRequired": true,
           "isSecret": true
         },
         {
           "name": "INBOX_CHECK_BASE_URL",
-          "description": "Override base URL for self-hosted deployments",
+          "description": "Override base URL for self-hosted deployments.",
           "isRequired": false,
           "default": "https://check.live-direct-marketing.online"
         }
@@ -42,12 +42,18 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "npmPackage": "https://www.npmjs.com/package/ldm-inbox-check-mcp/v/1.1.2",
-      "npmDistIntegrity": "sha512-gqzcaikz4GdQDb0A6LsW7Hvkt73x4zOQNfbTFH/BLjxjdEbrXmys4UsgYCslv9ZR/qoZi+Wa62yxfqHsQzAE6g==",
-      "npmArchiveSha256": "4edf49f097513ac6f44563350afb9b43de794956b387873504b7a0bcfe5b0ba2",
-      "packageSourceCommit": "4bc20fddce699f2b11b21e57c35c5aae95810c50",
-      "packageSource": "https://gitlab.live-direct-marketing.online/ldm/inbox-check-services/api/-/tree/4bc20fddce699f2b11b21e57c35c5aae95810c50/packages/mcp",
-      "accountUrl": "https://check.live-direct-marketing.online/account"
+      "npmDistIntegrity": "sha512-Z9cdBA53mAYx55+qEqg3AWvxciJ3usoPwoFazI6IJu3UD1yBwTWamLtp5r/dDL2M300QsVFJgGeCavS40kdRfQ==",
+      "npmArchiveSha256": "04c079819a245e0ad189bad0588ce2183a91f1f67c7cfae0b8a4c6a87c701b13",
+      "npmPayloadSha256": "8e97aa50ae5d2e60c29457d8f531b3a7eb44f959e4930a17a8d2f8a60a46068f",
+      "packageSource": "https://github.com/live-direct-marketing/ldm-inbox-check-mcp/tree/v1.1.3",
+      "accountUrl": "https://check.live-direct-marketing.online/account",
+      "sourceFilesSha256": {
+        "package-lock.json": "6b77c3bb174851fe311984c45cd1d86033103c4a2d9c97cafda3b84976be753b",
+        "src/bridge.ts": "4c222f69a04a543c623c179775638ff299299ac46a11ece9d14077973f061319",
+        "src/index.ts": "503ca0d2039dfd823c2ef40ae2b1de7c66fbd7cae7246ff21b09f9a69dcc7c2b",
+        "src/tools.generated.ts": "4817ce0e5b925540dc7f1008df5fadfd7b2dcab75088dc885a107774939a7594",
+        "tsconfig.json": "fbcd8fc1c4fd4ebfb88b9ebafca6224c8239cb141c9b3c10043c1aac858c3811"
+      }
     }
   }
 }

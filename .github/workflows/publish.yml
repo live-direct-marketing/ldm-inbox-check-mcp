@@ -1,29 +1,31 @@
-name: Publish to npm
+name: Verify npm source tag
 
+# This public source mirror never uploads to npm. The API project promotes the
+# already-tested archive. Running a second publisher can race npm latest or use
+# bytes different from the archive referenced by the MCP Registry.
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
 
 jobs:
-  publish:
+  verify-source:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          registry-url: 'https://registry.npmjs.org'
-
-      - run: npm ci
-
+      - run: npm ci --ignore-scripts
       - run: npm run build
-
-      - run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Test and compare reproduced archive files and manifest
+        run: |
+          mkdir -p /tmp/mcp-verify
+          npm pack --ignore-scripts --pack-destination /tmp/mcp-verify
+          python3 scripts/mcp-release.py normalize --archive /tmp/mcp-verify/*.tgz
+          node scripts/check-mcp-package.mjs /tmp/mcp-verify/*.tgz
+          python3 scripts/test-mcp-release.py /tmp/mcp-verify/*.tgz
+          python3 scripts/mcp-release.py source-match --archive /tmp/mcp-verify/*.tgz --server server.json --source .
