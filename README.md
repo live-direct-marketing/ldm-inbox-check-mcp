@@ -17,7 +17,7 @@ Once connected, call `guest_providers_list({})` first to see which providers are
 ```
 
 1. Call `guest_tests_create` once with your sender email. Save the returned `token`, `send_to` and `results_url`. Keep the token and report link private.
-2. Send your approved message to every returned address using the sender you want to test. If the agent cannot send on your behalf, have it give you the addresses.
+2. Use a draft approved for sharing with the external test mailboxes. Send it to every returned address using the sender you want to test. If the agent cannot send on your behalf, have it give you the addresses.
 3. Call `guest_tests_get` with the saved token or open the web report. A waiting or partial result does not yet show where all copies landed.
 
 Creating a test does not send email.
@@ -58,14 +58,14 @@ Use Node.js 18 or later. Get the free API key from your [Inbox Check account](ht
 }
 ```
 
-Use `tools/list` to discover the names in your installed version.
+The package name above installs the current npm release. Call `me_get` to verify your key, `tests_create` for a manual test and `tests_get` to read the result. For automatic selection by recipient mail domain, use `tests_auto_create`. Set `INBOX_CHECK_BASE_URL` only for your own deployment.
 
-| Published npm version | Check the account | Create a manual test | Read the result |
-| --- | --- | --- | --- |
-| `1.0.0` | `me_get({})` | `tests_create({})` | `tests_get({"token":"SAVED_TEST_TOKEN"})` |
-| `0.1.0` through `0.1.3` | `inbox_check_me({})` | `inbox_check_create({})` | `inbox_check_status({"token":"SAVED_TEST_TOKEN"})` |
+<details>
+<summary>Compatibility for existing installations</summary>
 
-In `1.0.0`, `inbox_check_create` points to automatic single-provider mode. Use `tests_create` for a manual test, or `tests_auto_create` with `recipient_email` if you want automatic provider selection. Set `INBOX_CHECK_BASE_URL` only if you use your own deployment.
+Older 0.1.x clients expose `inbox_check_me`, `inbox_check_create` and `inbox_check_status`. In 1.0.0, `inbox_check_create` selects automatic mode. Use `tools/list` to inspect the installed client.
+
+</details>
 
 ## Related resources
 
