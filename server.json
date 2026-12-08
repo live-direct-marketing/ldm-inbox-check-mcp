@@ -8,13 +8,13 @@
     "url": "https://github.com/live-direct-marketing/ldm-inbox-check-mcp",
     "source": "github"
   },
-  "version": "1.1.3",
+  "version": "1.1.4",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "ldm-inbox-check-mcp",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "transport": {
         "type": "stdio"
       },
@@ -42,16 +42,16 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "npmDistIntegrity": "sha512-Z9cdBA53mAYx55+qEqg3AWvxciJ3usoPwoFazI6IJu3UD1yBwTWamLtp5r/dDL2M300QsVFJgGeCavS40kdRfQ==",
-      "npmArchiveSha256": "04c079819a245e0ad189bad0588ce2183a91f1f67c7cfae0b8a4c6a87c701b13",
-      "npmPayloadSha256": "8e97aa50ae5d2e60c29457d8f531b3a7eb44f959e4930a17a8d2f8a60a46068f",
-      "packageSource": "https://github.com/live-direct-marketing/ldm-inbox-check-mcp/tree/v1.1.3",
+      "npmDistIntegrity": "sha512-RsVqpHl3ldHxJsFWhmCmlslPGml98mfQodWGYJTHD94yo/7dfy8ZsYD+kolZMcitRENoIZTuN0AjCgatJjbQcQ==",
+      "npmArchiveSha256": "5559fb0ecf8d94af2f9277decb91705ab49e4930e5f57048a2db07939444372b",
+      "npmPayloadSha256": "413dcd360209ea3e01d556091cc9b0294bd7f7a99d14ecf8f43c038dc20d4cf3",
+      "packageSource": "https://github.com/live-direct-marketing/ldm-inbox-check-mcp/tree/v1.1.4",
       "accountUrl": "https://check.live-direct-marketing.online/account",
       "sourceFilesSha256": {
-        "package-lock.json": "6b77c3bb174851fe311984c45cd1d86033103c4a2d9c97cafda3b84976be753b",
-        "src/bridge.ts": "4c222f69a04a543c623c179775638ff299299ac46a11ece9d14077973f061319",
+        "package-lock.json": "a4ba2b81d77aa63278543f2a3752a65fc63c5d53e1ff35de4d108812cf67fc73",
+        "src/bridge.ts": "bccee264bdda1cfb806d501f91e3b4592a88ced892b1218f7443f5b0e15c6d3b",
         "src/index.ts": "503ca0d2039dfd823c2ef40ae2b1de7c66fbd7cae7246ff21b09f9a69dcc7c2b",
-        "src/tools.generated.ts": "4817ce0e5b925540dc7f1008df5fadfd7b2dcab75088dc885a107774939a7594",
+        "src/tools.generated.ts": "853f05b0e97dbd0815ea359b08c850f0c639ab4aee3af6e48b744cc727875190",
         "tsconfig.json": "fbcd8fc1c4fd4ebfb88b9ebafca6224c8239cb141c9b3c10043c1aac858c3811"
       }
     }

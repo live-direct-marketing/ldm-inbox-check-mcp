@@ -73,6 +73,10 @@ const upstream = createServer(async (req, res) => {
     created.add(token);
     return reply(202, { token, status: 'waiting' });
   }
+  if (req.method === 'GET' && route.endsWith('/timeline')) {
+    const token = route.split('/').at(-2);
+    return created.has(token) ? reply(200, { token, observations: [] }) : reply(404, { code: 'not_found' });
+  }
   if (req.method === 'GET' && route.startsWith('/api/v1/tests/')) {
     const token = route.split('/').at(-1);
     if (!created.has(token)) return reply(404, { code: 'not_found' });
@@ -235,6 +239,27 @@ try {
       assert.equal(text(result).status, status, name);
     }
   });
+  await withClient(fixtureKey, async (client) => {
+    const { tools } = await client.listTools();
+    const schema = name => tools.find(tool => tool.name === name).inputSchema;
+    for (const name of ['tests_create', 'tests_auto_create', 'tests_get', 'inbox_check_create', 'inbox_check_status']) {
+      assert.equal(schema(name).properties.agent.type, 'boolean');
+      assert.ok(!schema(name).required.includes('agent'));
+    }
+    assert.deepEqual(schema('tests_timeline').required, ['token']);
+    const args = { recipient_email: 'sender@example.test', providers: ['gmail'] };
+    const created = await call(client, 'tests_create', { ...args, agent: true });
+    assert.equal(created.isError, undefined);
+    assert.deepEqual(requests.at(-1), { method: 'POST', route: '/api/v1/tests', input: args, query: '?agent=true' });
+    const { token } = text(created);
+    await call(client, 'tests_get', { token, agent: true });
+    assert.equal(requests.at(-1).query, '?agent=true');
+    const timeline = await call(client, 'tests_timeline', { token });
+    assert.equal(timeline.isError, undefined);
+    assert.deepEqual(text(timeline), { token, observations: [] });
+    assert.equal(text(await call(client, 'tests_timeline', { token: 'foreign' })).status, 404);
+  });
+
   await withClient('read-only-fixture-key', async client => {
     const result = await call(client, 'monitor_delete_domain', { id });
     assert.equal(result.isError, true);
