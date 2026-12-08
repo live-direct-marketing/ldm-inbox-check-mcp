@@ -84,6 +84,10 @@ export const GENERATED_TOOLS: readonly GeneratedTool[] = [
         "idempotency_key": {
           "type": "string",
           "description": "Retry key scoped to this API key. Replay the same request with this value to avoid additional quota or Web reservations."
+        },
+        "agent": {
+          "type": "boolean",
+          "description": "Opt in to permission-aware agent guidance."
         }
       },
       "required": []
@@ -168,6 +172,10 @@ export const GENERATED_TOOLS: readonly GeneratedTool[] = [
             "json",
             "pdf"
           ]
+        },
+        "agent": {
+          "type": "boolean",
+          "description": "Opt in to permission-aware agent guidance."
         }
       },
       "required": [
@@ -735,6 +743,10 @@ export const GENERATED_TOOLS: readonly GeneratedTool[] = [
         },
         "meta": {
           "type": "object"
+        },
+        "agent": {
+          "type": "boolean",
+          "description": "Opt in to permission-aware agent guidance."
         }
       },
       "required": [
@@ -773,6 +785,10 @@ export const GENERATED_TOOLS: readonly GeneratedTool[] = [
         "idempotency_key": {
           "type": "string",
           "description": "Retry key scoped to this API key. Replay the same request with this value to avoid additional quota or Web reservations."
+        },
+        "agent": {
+          "type": "boolean",
+          "description": "Opt in to permission-aware agent guidance."
         }
       },
       "required": []
@@ -819,6 +835,10 @@ export const GENERATED_TOOLS: readonly GeneratedTool[] = [
             "json",
             "pdf"
           ]
+        },
+        "agent": {
+          "type": "boolean",
+          "description": "Opt in to permission-aware agent guidance."
         }
       },
       "required": [
@@ -905,6 +925,26 @@ export const GENERATED_TOOLS: readonly GeneratedTool[] = [
       "path": "/api/v1/tests/{token}/repoll"
     },
     "scope": null,
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "token"
+      ]
+    }
+  },
+  {
+    "name": "tests_timeline",
+    "description": "Read the measured observation timeline of an owned external copy.",
+    "http": {
+      "method": "get",
+      "path": "/api/v1/tests/{token}/timeline"
+    },
+    "scope": "tests:read",
     "inputSchema": {
       "type": "object",
       "properties": {

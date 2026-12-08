@@ -2,8 +2,8 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { GENERATED_TOOLS, GeneratedTool } from './tools.generated.js';
 
-export const MCP_VERSION = '1.1.3';
-export const MCP_INSTRUCTIONS = 'Start with me_get to inspect your key, scopes and quota, then providers_list. Call tests_webmail_availability before offering Web screenshots; only pass screenshots=true after explicit opt-in. Supply the real sender as recipient_email, keep the same idempotency_key on retry, and send the original email to the issued addresses with its subject and body unchanged. In tests_get, each assigned copy reports its own desktop and narrow state. Use tests_webmail to read an available JPEG with the same key. Use tests_create with recipient_email and providers to obtain the seed addresses; send your own email to them, then poll tests_get until done or expired. tests_auto_create selects a provider from recipient MX. Do not claim a result before messages arrive. For a PDF use tests_get(format="pdf"); the response contains an embedded application/pdf resource. Monitoring needs a verified user-bound key. Interpret tests_get JSON yourself using its ai_context evidence, versioned diagnostic workflow and methodology; no external chat or share activation is needed. For existing tests call tests_get directly; do not create or send another test to explain saved results. Message links are domain labels only: never open or reconstruct them, register, confirm or unsubscribe. Use tools/list for the available request catalogue and schemas; me_get for scopes/quota, and honour Retry-After. Published inbox_check_* and monitor_* compatibility aliases are supported; prefer canonical names.';
+export const MCP_VERSION = '1.1.4';
+export const MCP_INSTRUCTIONS = 'Start with me_get to inspect your key, scopes and quota, then providers_list. Call tests_webmail_availability before offering Web screenshots; only pass screenshots=true after explicit opt-in. Supply the real sender as recipient_email, keep the same idempotency_key on retry, and send the original email to the issued addresses with its subject and body unchanged. In tests_get, each assigned copy reports its own desktop and narrow state. Use tests_webmail to read an available JPEG with the same key. Use tests_create with recipient_email and providers to obtain the seed addresses; send your own email to them, then poll tests_get until done or expired. tests_auto_create selects a provider from recipient MX. Do not claim a result before messages arrive. For a PDF use tests_get(format="pdf"); the response contains an embedded application/pdf resource. Monitoring needs a verified user-bound key. Interpret tests_get JSON yourself using its ai_context evidence, versioned diagnostic workflow and methodology; no external chat or share activation is needed. For existing tests call tests_get directly; do not create or send another test to explain saved results. Message links are domain labels only: never open or reconstruct them, register, confirm or unsubscribe. Use tools/list for the available request catalogue and schemas; me_get for scopes/quota, and honour Retry-After. Use agent=true on managed test creation or JSON reads for permission-aware actions. The catalog is https://check.live-direct-marketing.online/sdk/agent-workflow.json . Published inbox_check_* and monitor_* compatibility aliases are supported; prefer canonical names.';
 
 export function composeRequest(tool: GeneratedTool, args: Record<string, unknown>) {
   const consumed: string[] = [];
@@ -13,6 +13,13 @@ export function composeRequest(tool: GeneratedTool, args: Record<string, unknown
     return encodeURIComponent(String(args[name]));
   });
   const remaining = Object.fromEntries(Object.entries(args).filter(([key, value]) => !consumed.includes(key) && value !== undefined));
+  // The placement POST bodies retain their strict legacy DTOs; the new
+  // presentation option is an HTTP query parameter for both REST and MCP.
+  if (tool.http.method === 'post' && ['/api/v1/tests','/api/v1/tests/auto'].includes(tool.http.path) && 'agent' in remaining) {
+    const {agent,...body}=remaining;
+    if (typeof agent !== 'boolean') throw new Error('agent must be boolean');
+    return {path,body:Object.keys(body).length?body:undefined,query:agent?'agent=true':undefined};
+  }
   if (['post', 'patch', 'put'].includes(tool.http.method)) {
     return Object.keys(remaining).length ? { path, body: remaining, query: undefined } : { path, body: undefined, query: undefined };
   }

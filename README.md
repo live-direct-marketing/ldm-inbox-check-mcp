@@ -80,10 +80,16 @@ key is required. Do not infer a report about a particular domain, message,
 recipient, Gmail spam action, or folder from complaints on a shared IP.
 See `GET /api/v1/tests/{token}` in the [public OpenAPI reference](https://check.live-direct-marketing.online/api/openapi.json).
 
+### Managed agent guidance and timeline
+
+Pass `agent: true` to `tests_create`, `tests_auto_create` or a JSON `tests_get` call to request guidance for the current key. To read the recorded observations for the same test, call `tests_timeline` with its `token` and the creating key with `tests:read` access.
+
 ### Changelog
+
+- **1.1.4 (npm)** adds the managed timeline and optional agent guidance to local stdio.
 
 - **1.1.3 (npm)** — Public source and issue links, current setup and report example. Tool names, schemas, API routes, and permissions are unchanged.
 
 - **1.1.2 (npm)** — Documentation and discovery metadata only. Tool names, schemas, routes and permissions are unchanged from 1.1.1. `inbox_check_create` remains manual. This package version does not change the separately deployed hosted MCP server.
 
-[Public source for this release](https://github.com/live-direct-marketing/ldm-inbox-check-mcp/tree/v1.1.3) · [Report an issue](https://github.com/live-direct-marketing/ldm-inbox-check-mcp/issues)
+[Public source for this release](https://github.com/live-direct-marketing/ldm-inbox-check-mcp/tree/v1.1.4) · [Report an issue](https://github.com/live-direct-marketing/ldm-inbox-check-mcp/issues)
