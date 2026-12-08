@@ -1,27 +1,27 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.live-direct-marketing/inbox-check",
-  "description": "Inbox placement MCP checks inbox or spam by provider. Free guest HTTP or local stdio with a key.",
+  "description": "Inbox placement MCP. Free hosted access without a key. Local stdio uses a free account API key.",
   "title": "Inbox Check — Inbox Placement MCP & Email Deliverability",
   "websiteUrl": "https://check.live-direct-marketing.online/docs/mcp",
   "repository": {
     "url": "https://github.com/live-direct-marketing/ldm-inbox-check-mcp",
     "source": "github"
   },
-  "version": "0.1.3",
+  "version": "1.1.2",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "ldm-inbox-check-mcp",
-      "version": "0.1.3",
+      "version": "1.1.2",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "INBOX_CHECK_API_KEY",
-          "description": "Inbox Check account API key for the local stdio client",
+          "description": "Free Inbox Check API key for local stdio. Sign in by email to create your free account and key.",
           "isRequired": true,
           "isSecret": true
         },
@@ -39,5 +39,15 @@
       "type": "streamable-http",
       "url": "https://check.live-direct-marketing.online/mcp"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "npmPackage": "https://www.npmjs.com/package/ldm-inbox-check-mcp/v/1.1.2",
+      "npmDistIntegrity": "sha512-gqzcaikz4GdQDb0A6LsW7Hvkt73x4zOQNfbTFH/BLjxjdEbrXmys4UsgYCslv9ZR/qoZi+Wa62yxfqHsQzAE6g==",
+      "npmArchiveSha256": "4edf49f097513ac6f44563350afb9b43de794956b387873504b7a0bcfe5b0ba2",
+      "packageSourceCommit": "4bc20fddce699f2b11b21e57c35c5aae95810c50",
+      "packageSource": "https://gitlab.live-direct-marketing.online/ldm/inbox-check-services/api/-/tree/4bc20fddce699f2b11b21e57c35c5aae95810c50/packages/mcp",
+      "accountUrl": "https://check.live-direct-marketing.online/account"
+    }
+  }
 }
